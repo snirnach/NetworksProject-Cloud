@@ -26,11 +26,11 @@ from Client.Client_logic import Client_logic
 
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, dns_ip: str | None = None):
         super().__init__()
 
         # ---- logic ----
-        self.logic = Client_logic()
+        self.logic = Client_logic(dns_ip=dns_ip)
 
         # ---- browser ----
         self.browser = QWebEngineView()
@@ -263,7 +263,12 @@ class MainWindow(QMainWindow):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="NetworksProject Client")
+    parser.add_argument("--dns_ip", default="18.156.121.205", help="Cloud DNS Server IP (empty for local DHCP)")
+    args = parser.parse_args()
+
     app = QApplication(sys.argv)
-    w = MainWindow()
+    w = MainWindow(dns_ip=args.dns_ip or None)
     w.show()
     sys.exit(app.exec())

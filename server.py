@@ -6,6 +6,7 @@ import socket
 import threading
 from RUDP.rudp_protocol import RUDPPacket
 from client_dns import register_domain
+import urllib.request
 
 
 DEBUG = True
@@ -318,7 +319,7 @@ def handle_RUDP_client(soc:socket.socket,data:bytes,addr,host):
     return
 
 MAX_RESP_SIZE = 1200
-RTO = 0.1
+RTO = 0.3
 
 def send_RUDP_resp(soc: socket.socket, client: dict, addr, response, host):
     if addr not in RUDP_clients:
@@ -504,17 +505,25 @@ def serve(host, tcp_port, udp_port):
 
 def get_my_local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    s.connect(("8.8.8.8", 80))  
+    s.connect(("8.8.8.8", 80))
     local_ip = s.getsockname()[0]
     s.close()
     return local_ip
 
-def register_in_dns(dns:str,domain:str,host:str):
-    local_ip = "127.0.0.1"
-    if host == "0.0.0.0":
-        local_ip = get_my_local_ip()
-    register_domain(domain=domain,ip=local_ip,dns_ip=dns)
+def get_public_ip():
+    # Fetch current AWS EC2 public IP dynamically on startup
+    try:
+        with urllib.request.urlopen("https://checkip.amazonaws.com", timeout=3) as resp:
+            return resp.read().decode("utf-8").strip()
+    except Exception as e:
+        print(f"[server] Could not fetch public IP ({e}), falling back to local IP")
+        return get_my_local_ip()
 
+def register_in_dns(dns: str, domain: str, host: str):
+    ip_to_register = "127.0.0.1"
+    if host == "0.0.0.0":
+        ip_to_register = get_public_ip()
+    register_domain(domain=domain, ip=ip_to_register, dns_ip=dns)
 
 
 # ------------------- Main ------------------- #

@@ -42,7 +42,7 @@ def parse_headers_dict(header_lines: list[bytes]) -> dict[str, str]:
     return headers
 
 class Client_logic:
-    def __init__(self):
+    def __init__(self, dns_ip: str | None = None):
 
         # ---- proxy ----
         self.server_socket: socket.socket | None = None
@@ -54,22 +54,36 @@ class Client_logic:
         self.running = True
         self.rudp_loss_probability = 0.01
 
-        # ---- DHCP ----
-        self.dhcp_client = DHCPClient()
-        ip_config = self.dhcp_client.connect_and_get_ip()
+        # ---- Network / DHCP / DNS ----
         self.my_ip = "127.0.0.1"
         dns_server_ip = "127.0.0.1"
-        if ip_config:
-            print(ip_config)
-            self.my_ip = ip_config.get("my_ip")
-            dns_server_ip = ip_config.get("dns_ip")
 
-        # ---- DNS ----
+        if dns_ip:
+            # Cloud mode: bypass LAN-only DHCP broadcast and use cloud DNS directly
+            dns_server_ip = dns_ip
+            try:
+                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                s.connect(("8.8.8.8", 80))
+                self.my_ip = s.getsockname()[0]
+                s.close()
+            except Exception:
+                self.my_ip = "0.0.0.0"
+        else:
+            # Local LAN mode: discover IP and DNS via DHCP
+            self.dhcp_client = DHCPClient()
+            ip_config = self.dhcp_client.connect_and_get_ip()
+            if ip_config:
+                print(ip_config)
+                self.my_ip = ip_config.get("my_ip")
+                dns_server_ip = ip_config.get("dns_ip")
+
+        # ---- DNS Resolution ----
         server_ip = "127.0.0.1"
         try:
-            server_ip = client_dns.request_domain("my-app.home", dns_server_ip)[0][1]
-            print(f"Recived server IP {server_ip} from DNS")
-
+            records = client_dns.request_domain("my-app.home", dns_server_ip)
+            if records:
+                server_ip = records[0][1]
+                print(f"Received server IP {server_ip} from DNS ({dns_server_ip})")
         except Exception as e:
             print(f"DNS request failed: {e}. Using default localhost.")
         self.server_ip = server_ip

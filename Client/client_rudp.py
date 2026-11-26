@@ -189,7 +189,7 @@ class RUDPClient:
 
         # Use shorter timeout and tolerate multiple idle periods
         old_timeout = self.sock.gettimeout()
-        self.sock.settimeout(0.2)
+        self.sock.settimeout(0.3)
         idle_timeouts = 0
         MAX_IDLE_TIMEOUTS = 30  # 30 * 0.2s = 6 seconds without progress
 
