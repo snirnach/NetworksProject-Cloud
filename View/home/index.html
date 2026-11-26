@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/css/video_card.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>DASH Video Streaming Server</h1>
+            <p>A video streaming application based on MPEG-DASH adaptive streaming technology.</p>
+            <div class="actions">
+                <a class="action-btn primary" href="/media/addmovie">Add Movie</a>
+                <a class="action-btn secondary" href="/media/removemovie">Remove Movie</a>
+            </div>
+        </section>
+
+        <section class="movies-section">
+            <h2 class="section-title">Movies</h2>
+            <div class="movies-grid">
+                {movies}
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        .watch-page {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .watch-title {
+            margin: 0 0 18px;
+            font-size: clamp(24px, 2.4vw, 38px);
+            font-weight: 700;
+        }
+
+        .player-section {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .more-movies-section {
+            margin-top: 28px;
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .more-movies-title {
+            margin: 0 0 16px;
+            font-size: clamp(20px, 1.8vw, 28px);
+            font-weight: 700;
+        }
+
+        .more-movies-grid {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .watch-page {
+                padding: 14px;
+            }
+
+            .player-section,
+            .more-movies-section {
+                padding: 1rem;
+                border-radius: 14px;
+            }
+        }
+        .player-column{
+            width: 100%;
+            max-width: 70%;
+            margin: 0 auto;
+        }
+
+
+        .more-movies-section{
+            margin-top: 28px;
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+
+        @media (max-width: 768px){
+            .player-column{
+                max-width: 100%;
+            }
+        }

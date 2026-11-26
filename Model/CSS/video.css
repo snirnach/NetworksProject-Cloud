@@ -1,0 +1,197 @@
+.control{
+    display: block;
+    align-items: center;
+    justify-content: space-around;
+    background: rgba(86, 86, 86, 0.3);;
+    transform: translateY(-100%);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    padding: 5px;
+}
+.control.hidden{
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.control .btn, .control .slct{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    padding-left: 15px;
+    padding-right: 15px;
+    color: white;
+    background: rgb(255,255,255,0);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    margin: 2px;
+}
+.control .btn:hover, .control .slct:hover{
+    background: rgb(255,255,255,0.3);
+}
+.control .slct:open{
+    background: gray;
+}
+.control .video_progress{
+    width: 99%;
+    cursor: pointer;
+    -webkit-appearance: none;
+    border-radius: 6px;
+    height: 0.5rem;
+    box-sizing: border-box;
+}
+.control .volume{
+    width: 50px;
+    cursor: pointer;
+}
+
+.videoContainer{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .videoContainer {
+        width: 100%;
+        margin: auto;
+    }
+}
+.videoPlayer{
+    display: block;
+    height: 100%;
+    width: 100%;
+    cursor: default;
+}
+.videoPlayer.hidden{
+    cursor: none;
+    height: 100%;
+}
+.timeDisplay{
+    color: white;
+    font-size: 9px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    margin-left: 2px;
+    margin-right: 2px;
+    align-content: center;
+}
+.control .btn-volume{
+    color: white;
+    background-color: transparent;
+    padding: auto;
+    border: 0cap;
+}
+.volumeWrapper{
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+.volumeWrapper:hover{
+    background: rgb(255,255,255,0.3);
+    border-radius: 5px;
+}
+.volume-slider{
+    display: none;
+    width: 50px;
+    accent-color: rgb(69, 69, 69, 0.5);
+}
+.volumeWrapper:hover .volume-slider{
+    display: block;
+}
+.control .btn-volume:hover{
+    background-color: transparent;
+}
+
+.floating_icons{
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 47%;
+    transform: translateY(-50%);
+    justify-content: center;
+    gap: 20%;
+    pointer-events: none;
+}
+.floating_icons span{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(130, 130, 130);
+    font-size: 3rem;
+    opacity: 0.4;
+    transition: "opacity" 0.2s ease;
+    pointer-events: all;
+}
+.floating_icons .hidden{
+    opacity: 0;
+    transition: "opacity" 0.2s ease;
+}
+.floating_icons span:hover{
+    transform: scale(1.1);
+    opacity: 0.7;
+}
+.floating_icons span:active{
+    transform: scale(0.9);
+    opacity: 0.8;
+}
+.floating_icons span.hidden:hover{
+    opacity: 0;
+}
+.floating_icons span.hidden:active{
+    opacity: 0;
+}
+html {
+    font-size: clamp(7px, 1.2vw, 15px);
+}
+.quality-dropdown{
+    position: relative;
+}
+
+.quality-btn{
+    color: white;
+    background: transparent;
+    border: none;
+    padding: 5px 15px;
+    cursor: pointer;
+}
+
+.quality-btn:hover{
+    background: rgb(255,255,255,0.3);
+    border-radius: 5px;
+}
+
+.quality-menu{
+    position: absolute;
+    bottom: 120%;
+    right: 0;
+    background: rgba(30,30,30,0.95);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+}
+
+.quality-menu.hidden{
+    display: none;
+}
+
+.quality-item{
+    padding: 6px 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.quality-item:hover{
+    background: rgba(255,255,255,0.2);
+}

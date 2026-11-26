@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Page</title>
+    <script src="/js/dash.js"></script>
+    <link rel="stylesheet" href="/css/video.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/video_card.css">
+    <link rel="stylesheet" href="/css/watch.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+    <div class="watch-page">
+        <div class="player-column">
+            <h1 class="watch-title">Watch {self.model.get_title()}</h1>
+
+            <div id="videoContainer" class="videoContainer">
+                <video class="videoPlayer" id="videoPlayer" autoplay></video>
+
+                <div id="controls" class="control">
+                    <div style="display: flex;">
+                        <button class="fa fa-fw fa-play btn" id="playButton"></button>
+                        <div id="timeDisplay" class="timeDisplay">00:00 / 00:00</div>
+
+                        <div class="volumeWrapper" id="volumeWrapper">
+                            <button class="fa fa-fw fa-volume-up btn-volume" id="volumeBtn"></button>
+                            <input class="volume-slider" type="range" id="volume" min="0" max="100" value="100">
+                        </div>
+
+                        <div style="width: 100%;"></div>
+
+                        <div class="quality-dropdown" id="qualityDropdown">
+                            <button class="btn quality-btn" id="qualityBtn">Auto</button>
+                            <div class="quality-menu hidden" id="qualityMenu"></div>
+                        </div>
+                        <button class="fa fa-fw fa-expand btn" id="fullscreenButton"></button>
+                    </div>
+
+                    <input type="range" id="progressBar" class="video_progress" min="0" max="100" step="0.1" value="0">
+                </div>
+
+                <div id="floating_icons" class="floating_icons">
+                    <span id="back" class="fa fa-fw fa-angle-double-left"></span>
+                    <span id="play" class="fa fa-fw fa-play height"></span>
+                    <span id="forward" class="fa fa-fw fa-angle-double-right"></span>
+                </div>
+            </div>
+
+            <section class="more-movies-section">
+                <h2 class="more-movies-title">More movies</h2>
+                <div class="more-movies-grid">
+                    {movies}
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/video/{self.model.get_url()}"></script>
+</body>
+</html>

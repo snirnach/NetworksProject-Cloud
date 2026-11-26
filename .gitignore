@@ -1,0 +1,4 @@
+tools/ffmpeg/
+__pycache__
+*mp4
+*.pem

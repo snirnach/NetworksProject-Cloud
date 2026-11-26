@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movie</title>
+    <link rel="stylesheet" href="/css/add_movie.css">
+    <link rel="stylesheet" href="/css/header.css">
+</head>
+<body>
+    <div class="page">
+        <div class="container">
+            <h1>Add Movie</h1>
+
+            <form id="uploadForm">
+                <label for="titleInput">Title</label>
+                <input id="titleInput" type="text" name="title" required>
+
+                <label for="fileInput">Upload Movie File</label>
+                <input id="fileInput" type="file" name="fileInput" accept=".mp4,.mkv,.avi" required>
+
+                <div class="buttonWrap">
+                    <button id="uploadButton" type="submit">Upload Movie</button>
+                </div>
+            </form>
+
+            <div id="uploadingBox" class="uploadingBox hidden">
+                <div class="spinner"></div>
+                <div id="uploadingText">Uploading movie to server...</div>
+            </div>
+
+            <div id="progressBox" class="progressBox hidden">
+                <div class="progressHeader">
+                    <span>Processing movie</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <div class="progressTrack">
+                    <div id="progressFill" class="progressFill"></div>
+                </div>
+
+                <div id="statusText" class="statusText">Waiting...</div>
+            </div>
+
+            <div id="errorBox" class="errorBox hidden"></div>
+            <div id="successBox" class="successBox hidden"></div>
+        </div>
+    </div>
+
+    <script src="/js/add_movie.js"></script>
+</body>
+</html>
