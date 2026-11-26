@@ -13,7 +13,7 @@ CACHE_TTL_SECONDS = 3600  #Entries expire after 60 minutes
 
 #Local cache: each entry is {ip, expires} so we can get rid of expired entries
 DNS_RECORDS = {
-    "my-app.home": {"ip": "192.168.2.203", "expires": float("inf")},
+    # "snirmovies.duckdns.org": {"ip": "13.61.107.100", "expires": float("inf")},
 }
 cache_lock = threading.Lock()  #Protect cache from more than a single access at a time
 

@@ -534,7 +534,7 @@ def main():
     ap.add_argument("--tcp_port", type=int, default=80)
     ap.add_argument("--udp_port", type=int, default=8080)
     ap.add_argument("--dns",default="127.0.0.1")
-    ap.add_argument("--domain",default="my-app.home")
+    ap.add_argument("--domain", default="snirmovies.duckdns.org")
 
     args = ap.parse_args()
     register_in_dns(args.dns,args.domain,args.host)

@@ -80,7 +80,7 @@ class Client_logic:
         # ---- DNS Resolution ----
         server_ip = "127.0.0.1"
         try:
-            records = client_dns.request_domain("my-app.home", dns_server_ip)
+            records = client_dns.request_domain("snirmovies.duckdns.org", dns_server_ip)
             if records:
                 server_ip = records[0][1]
                 print(f"Received server IP {server_ip} from DNS ({dns_server_ip})")
