@@ -265,7 +265,7 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="NetworksProject Client")
-    parser.add_argument("--dns_ip", default="18.156.121.205", help="Cloud DNS Server IP (empty for local DHCP)")
+    parser.add_argument("--dns_ip", default="13.61.107.100", help="Cloud DNS Server IP (empty for local DHCP)")
     args = parser.parse_args()
 
     app = QApplication(sys.argv)
